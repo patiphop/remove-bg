@@ -1,4 +1,4 @@
-import { downloadImage, cleanupObjectURL } from '../utils/imageUtils';
+import { downloadImage } from '../utils/imageUtils';
 
 interface ProcessedDisplayProps {
   processedUrl: string;

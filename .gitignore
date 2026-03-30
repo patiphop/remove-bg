@@ -47,3 +47,6 @@ coverage
 
 # Vite
 .vite
+
+# TypeScript
+*.tsbuildinfo
