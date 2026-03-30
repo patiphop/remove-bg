@@ -5,6 +5,8 @@ import ImagePreview from './components/ImagePreview';
 import ProcessedDisplay from './components/ProcessedDisplay';
 import ProgressBar from './components/ProgressBar';
 import ErrorMessage from './components/ErrorMessage';
+import ModelSelector from './components/ModelSelector';
+import { ModelType } from './types';
 import {
   validateImageFile,
   cleanupObjectURL,
@@ -21,6 +23,7 @@ function App() {
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [stage, setStage] = useState<ProcessingStage>('idle');
+  const [selectedModel, setSelectedModel] = useState<ModelType>('isnet_fp16');
 
   // Cleanup object URLs when component unmounts or images change
   useEffect(() => {
@@ -88,7 +91,7 @@ function App() {
     try {
       const config = {
         device: 'gpu' as const,
-        model: 'isnet_fp16' as const,
+        model: selectedModel,
         output: {
           format: 'image/png' as const,
           quality: 0.8,
@@ -153,6 +156,12 @@ function App() {
         <div className="bg-white rounded-2xl shadow-xl p-6 sm:p-8">
           {!originalImage ? (
             <>
+              <ModelSelector
+                selected={selectedModel}
+                onChange={setSelectedModel}
+                disabled={isProcessing}
+              />
+
               <ImageUploader
                 onImageSelect={handleImageSelect}
                 disabled={isProcessing}
@@ -166,7 +175,7 @@ function App() {
                 <ul className="text-sm text-blue-800 space-y-1">
                   <li>• Upload an image (JPG, PNG, WebP, GIF)</li>
                   <li>
-                    • First use: Downloads AI model (~40MB) - one-time only
+                    • First use: Downloads AI model (20-80MB depending on quality) - one-time only
                   </li>
                   <li>• Background is removed in your browser</li>
                   <li>• Download the result as a PNG with transparency</li>
